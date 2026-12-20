@@ -4,1216 +4,185 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>DEATH STRYKE | EMO_G</title>
-
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    user-select:none;
-    -webkit-user-select:none;
-    touch-action:none;
-}
-
-body{
-    background:#080b11;
-    color:white;
-    font-family:Arial,sans-serif;
-    overflow:hidden;
-    width:100vw;
-    height:100dvh;
-}
-
-button{
-    cursor:pointer;
-    color:white;
-    border:1px solid #536477;
-    background:#192431;
-    padding:12px 18px;
-    font-weight:bold;
-    border-radius:5px;
-}
-
-button:active{
-    background:#e34c32;
-}
-
-#app{
-    width:100%;
-    height:100%;
-    position:relative;
-    overflow:hidden;
-    background:
-    radial-gradient(ellipse at center,#26313b 0%,#101720 55%,#070a10 100%);
-}
-
-/* LOBBY */
-
-#lobby{
-    position:absolute;
-    inset:0;
-    display:flex;
-    flex-direction:column;
-    background:
-    linear-gradient(90deg,rgba(5,9,15,.95),rgba(10,18,27,.5)),
-    radial-gradient(circle at 50% 50%,#40515d,#101721 65%);
-}
-
-.topbar{
-    height:55px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:0 22px;
-    background:rgba(0,0,0,.5);
-    border-bottom:1px solid #384653;
-}
-
-.logo{
-    font-size:22px;
-    font-weight:1000;
-    letter-spacing:3px;
-    color:#ff6247;
-}
-
-.profile{
-    display:flex;
-    gap:15px;
-    font-size:12px;
-    align-items:center;
-}
-
-.lobby-content{
-    flex:1;
-    display:grid;
-    grid-template-columns:190px 1fr 230px;
-    gap:12px;
-    padding:15px;
-    min-height:0;
-}
-
-.left-panel,.right-panel{
-    background:rgba(5,10,17,.75);
-    border:1px solid #354555;
-    padding:12px;
-    border-radius:8px;
-}
-
-.panel-title{
-    color:#ff684e;
-    font-size:12px;
-    letter-spacing:2px;
-    margin-bottom:14px;
-}
-
-.menu-btn{
-    width:100%;
-    margin-bottom:9px;
-    text-align:left;
-    background:#17222e;
-}
-
-.menu-btn.active{
-    border-color:#ff6549;
-    background:#42251f;
-}
-
-.character-area{
-    position:relative;
-    overflow:hidden;
-    border:1px solid #384a5c;
-    border-radius:8px;
-    background:
-    radial-gradient(ellipse at 50% 70%,#65747b 0%,#273640 30%,transparent 65%),
-    linear-gradient(135deg,#18232d,#080d14);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-}
-
-.character{
-    width:135px;
-    height:245px;
-    position:relative;
-    filter:drop-shadow(0 12px 15px #000);
-}
-
-.character .head{
-    width:55px;
-    height:60px;
-    border-radius:40% 40% 35% 35%;
-    background:linear-gradient(90deg,#7d8b91,#c0c8c7,#596a70);
-    position:absolute;
-    top:0;
-    left:40px;
-    border:3px solid #26343c;
-}
-
-.character .body{
-    position:absolute;
-    top:55px;
-    left:20px;
-    width:95px;
-    height:115px;
-    border-radius:20px 20px 8px 8px;
-    background:linear-gradient(90deg,#192a31,#52646a,#17252d);
-    border:3px solid #26343c;
-}
-
-.character .arm{
-    position:absolute;
-    top:65px;
-    width:27px;
-    height:105px;
-    background:#43565c;
-    border-radius:15px;
-}
-
-.arm.left{left:0;transform:rotate(12deg)}
-.arm.right{right:0;transform:rotate(-12deg)}
-
-.character .leg{
-    position:absolute;
-    top:155px;
-    width:35px;
-    height:90px;
-    background:#202e38;
-    border-radius:8px;
-}
-
-.leg.left{left:25px}
-.leg.right{right:25px}
-
-.character-name{
-    position:absolute;
-    bottom:14px;
-    left:18px;
-    font-size:12px;
-    letter-spacing:2px;
-    color:#cbd5dc;
-}
-
-#modeName{
-    font-size:23px;
-    font-weight:bold;
-    margin:12px 0;
-}
-
-.deploy{
-    width:100%;
-    background:linear-gradient(90deg,#b93127,#ff6544);
-    border:none;
-    font-size:19px;
-    padding:17px;
-    margin-top:15px;
-    letter-spacing:2px;
-}
-
-.bottom-nav{
-    height:55px;
-    display:flex;
-    justify-content:center;
-    gap:8px;
-    align-items:center;
-    background:rgba(0,0,0,.65);
-    border-top:1px solid #354555;
-}
-
-.bottom-nav button{
-    font-size:11px;
-    padding:10px 15px;
-}
-
-/* GAME */
-
-#game{
-    display:none;
-    position:absolute;
-    inset:0;
-    overflow:hidden;
-    background:#18242a;
-}
-
-#gameCanvas{
-    width:100%;
-    height:100%;
-    display:block;
-}
-
-#gameHUD{
-    position:absolute;
-    inset:0;
-    pointer-events:none;
-}
-
-.hud-box{
-    background:rgba(3,8,13,.75);
-    border:1px solid #52616c;
-    border-radius:5px;
-    padding:8px 12px;
-    font-size:12px;
-}
-
-#map{
-    position:absolute;
-    top:12px;
-    left:12px;
-    width:105px;
-    height:85px;
-    background:#162a30;
-    border:2px solid #a0aeb5;
-    border-radius:5px;
-    overflow:hidden;
-}
-
-#map canvas{
-    width:100%;
-    height:100%;
-}
-
-#matchInfo{
-    position:absolute;
-    top:12px;
-    left:50%;
-    transform:translateX(-50%);
-    text-align:center;
-    min-width:150px;
-}
-
-#healthBox{
-    position:absolute;
-    left:135px;
-    bottom:17px;
-    width:150px;
-}
-
-.health-bar{
-    height:9px;
-    background:#303a42;
-    margin-top:6px;
-    border-radius:10px;
-    overflow:hidden;
-}
-
-#healthFill{
-    width:100%;
-    height:100%;
-    background:#37d47c;
-}
-
-#weaponBox{
-    position:absolute;
-    right:155px;
-    bottom:17px;
-    text-align:right;
-    min-width:130px;
-}
-
-#crosshair{
-    position:absolute;
-    left:50%;
-    top:50%;
-    transform:translate(-50%,-50%);
-    font-size:24px;
-    color:white;
-    text-shadow:0 0 5px black;
-}
-
-.control{
-    position:absolute;
-    pointer-events:auto;
-    border:2px solid rgba(255,255,255,.65);
-    background:rgba(15,25,35,.65);
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-weight:bold;
-}
-
-#joystick{
-    left:25px;
-    bottom:25px;
-    width:125px;
-    height:125px;
-    border-color:#82939e;
-}
-
-#stick{
-    width:48px;
-    height:48px;
-    border-radius:50%;
-    background:#82939e;
-    position:absolute;
-    left:36px;
-    top:36px;
-}
-
-#fire{
-    right:25px;
-    bottom:35px;
-    width:80px;
-    height:80px;
-    background:rgba(220,55,39,.75);
-    font-size:14px;
-}
-
-#aim{
-    right:115px;
-    bottom:105px;
-    width:53px;
-    height:53px;
-}
-
-#reload{
-    right:115px;
-    bottom:35px;
-    width:53px;
-    height:53px;
-}
-
-#jump{
-    right:30px;
-    bottom:135px;
-    width:50px;
-    height:50px;
-}
-
-#crouch{
-    right:180px;
-    bottom:35px;
-    width:50px;
-    height:50px;
-}
-
-#pause{
-    position:absolute;
-    top:12px;
-    right:12px;
-    pointer-events:auto;
-}
-
-#pauseMenu{
-    display:none;
-    position:absolute;
-    inset:0;
-    background:rgba(0,0,0,.85);
-    align-items:center;
-    justify-content:center;
-    flex-direction:column;
-    gap:12px;
-    z-index:20;
-}
-
-#pauseMenu h1{
-    color:#ff6045;
-    letter-spacing:4px;
-}
-
-#rotateMessage{
-    display:none;
-    position:absolute;
-    inset:0;
-    z-index:100;
-    background:#080b11;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-    font-size:20px;
-}
-
-@media(orientation:portrait){
-    #rotateMessage{display:flex}
-}
-
-@media(orientation:landscape){
-    #rotateMessage{display:none}
-}
-
-@media(max-height:420px){
-    .topbar{height:40px}
-    .bottom-nav{height:40px}
-    .character{transform:scale(.75)}
-    .lobby-content{padding:7px}
-    #joystick{width:100px;height:100px}
-    #stick{left:26px;top:26px}
-}
+*{margin:0;padding:0;box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:none;font-family:Arial,sans-serif}
+body{background:#080b11;color:#fff;overflow:hidden;width:100vw;height:100dvh}
+button{color:#fff;border:1px solid #536477;background:#192431;padding:10px 12px;font-weight:bold;border-radius:5px;cursor:pointer}
+button:active,.active{background:#42251f!important;border-color:#ff6549!important}
+#lobby{height:100%;display:flex;flex-direction:column;background:radial-gradient(circle at 50% 45%,#40515d,#0a0f16 72%)}
+.top{height:48px;display:flex;justify-content:space-between;align-items:center;padding:0 14px;background:rgba(0,0,0,.65);border-bottom:1px solid #384653}
+.brand{display:flex;align-items:center;gap:10px}
+.logoPic{width:38px;height:38px;border-radius:8px;box-shadow:0 0 14px rgba(255,80,50,.7)}
+.logo{color:#ff6247;font-weight:900;letter-spacing:3px;font-size:20px}
+.profile{font-size:11px;display:flex;gap:12px}
+.main{flex:1;min-height:0;display:grid;grid-template-columns:165px 1fr 205px;gap:10px;padding:10px}
+.panel{background:rgba(5,10,17,.85);border:1px solid #354555;padding:10px;border-radius:8px;overflow:auto}
+.title{color:#ff684e;font-size:11px;letter-spacing:2px;margin-bottom:10px}
+.menu{width:100%;text-align:left;margin-bottom:7px}
+.center{border:1px solid #384a5c;border-radius:8px;background:radial-gradient(ellipse at 50% 78%,#65747b,#141e28 65%);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;text-align:center}
+.bigLogo{width:150px;height:150px;filter:drop-shadow(0 14px 18px #000)}
+.charName{letter-spacing:2px;font-size:12px;margin-top:6px}
+.screen{display:none;width:92%;max-height:94%;overflow:auto;background:rgba(5,10,17,.95);border:1px solid #ff6549;border-radius:8px;padding:14px;text-align:left}
+.screen h3{color:#ff684e;letter-spacing:2px;margin-bottom:10px}
+.card{width:100%;text-align:left;margin-bottom:8px;padding:12px}
+.deploy{width:100%;background:linear-gradient(90deg,#b93127,#ff6544);border:none;font-size:17px;padding:14px;margin-top:10px;letter-spacing:2px}
+#game{display:none;position:fixed;inset:0;background:#18242a}
+canvas{width:100%;height:100%;display:block}
+.hud{position:absolute;background:rgba(0,0,0,.65);border:1px solid #52616c;padding:7px 10px;border-radius:5px;font-size:12px;pointer-events:none}
+#info{top:10px;left:50%;transform:translateX(-50%);text-align:center}
+#hp{left:16px;bottom:16px}
+#wep{right:122px;bottom:16px;text-align:right}
+#joyBase{position:absolute;width:110px;height:110px;border:2px solid rgba(255,255,255,.5);border-radius:50%;left:25px;bottom:58px;pointer-events:none}
+#stick{position:absolute;width:46px;height:46px;background:rgba(255,255,255,.75);border-radius:50%;left:32px;top:32px}
+#fire{position:absolute;right:24px;bottom:58px;width:82px;height:82px;border-radius:50%;background:rgba(220,55,39,.88);font-size:15px}
+#reload{position:absolute;right:120px;bottom:58px;width:54px;height:54px;border-radius:50%}
+#pause{position:absolute;top:10px;right:10px}
+#pauseMenu{display:none;position:absolute;inset:0;background:rgba(0,0,0,.88);align-items:center;justify-content:center;flex-direction:column;gap:12px;z-index:5}
+#rotate{display:none;position:fixed;inset:0;background:#080b11;z-index:99;align-items:center;justify-content:center;text-align:center;font-size:20px}
+@media(orientation:portrait){#rotate{display:flex}}
 </style>
 </head>
-
 <body>
-
-<div id="app">
-
-<div id="rotateMessage">
-    <div>
-        <div style="font-size:45px">📱</div>
-        PLEASE ROTATE YOUR PHONE<br>
-        <small>DEATH STRYKE REQUIRES LANDSCAPE MODE</small>
-    </div>
-</div>
-
-<!-- LOBBY -->
+<div id="rotate"><div>📱<br>ROTATE PHONE TO LANDSCAPE<br><small>DEATH STRYKE</small></div></div>
 
 <section id="lobby">
+<header class="top">
+<div class="brand">
+<svg class="logoPic" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="16" fill="#111820"/><circle cx="50" cy="50" r="34" fill="none" stroke="#ff5032" stroke-width="6"/><path d="M50 4v24M50 72v24M4 50h24M72 50h24" stroke="#ff5032" stroke-width="7" stroke-linecap="round"/><ellipse cx="50" cy="46" rx="20" ry="22" fill="#e8ecec"/><rect x="39" y="62" width="22" height="14" rx="3" fill="#e8ecec"/><circle cx="42" cy="46" r="6" fill="#111820"/><circle cx="58" cy="46" r="6" fill="#111820"/><path d="M50 52l-4 9h8z" fill="#111820"/><path d="M43 66v8M50 66v8M57 66v8" stroke="#111820" stroke-width="3"/></svg>
+<div class="logo">DEATH STRYKE</div>
+</div>
+<div class="profile"><span>EMO_G</span><span>LVL 01</span><span>🪙 500</span></div>
+</header>
 
-    <header class="topbar">
-        <div class="logo">DEATH STRYKE</div>
+<div class="main">
+<aside class="panel">
+<div class="title">MAIN MENU</div>
+<button class="menu active" onclick="showScreen('home',this)">HOME</button>
+<button class="menu" onclick="showScreen('armory',this)">ARMORY</button>
+<button class="menu" onclick="showScreen('ops',this)">OPERATORS</button>
+<button class="menu" onclick="showScreen('settings',this)">SETTINGS</button>
+<button class="menu" onclick="showScreen('missions',this)">MISSIONS</button>
+</aside>
 
-        <div class="profile">
-            <span>PLAYER: EMO_G</span>
-            <span>LVL 01</span>
-            <span>🪙 500</span>
-        </div>
-    </header>
-
-    <main class="lobby-content">
-
-        <aside class="left-panel">
-            <div class="panel-title">MAIN MENU</div>
-
-            <button class="menu-btn active" onclick="showLobby()">HOME</button>
-            <button class="menu-btn" onclick="openArmory()">ARMORY</button>
-            <button class="menu-btn" onclick="openCharacter()">OPERATORS</button>
-            <button class="menu-btn" onclick="openSettings()">SETTINGS</button>
-            <button class="menu-btn" onclick="showHelp()">MISSIONS</button>
-        </aside>
-
-        <section class="character-area">
-
-            <div class="character">
-                <div class="head"></div>
-                <div class="body"></div>
-                <div class="arm left"></div>
-                <div class="arm right"></div>
-                <div class="leg left"></div>
-                <div class="leg right"></div>
-            </div>
-
-            <div class="character-name">
-                OPERATOR 01 | EMO_G
-            </div>
-
-        </section>
-
-        <aside class="right-panel">
-
-            <div class="panel-title">BATTLE MODES</div>
-
-            <button class="menu-btn active" onclick="selectMode('Deathmatch')">
-                DEATHMATCH
-            </button>
-
-            <button class="menu-btn" onclick="selectMode('Survival')">
-                SURVIVAL
-            </button>
-
-            <button class="menu-btn" onclick="selectMode('Survival Co-op')">
-                SURVIVAL CO-OP
-            </button>
-
-            <div id="modeName">DEATHMATCH</div>
-
-            <small id="modeDescription">
-                Compete against enemy bots.
-            </small>
-
-            <button class="deploy" onclick="startGame()">
-                DEPLOY ▶
-            </button>
-
-        </aside>
-
-    </main>
-
-    <nav class="bottom-nav">
-        <button onclick="showLobby()">HOME</button>
-        <button onclick="openArmory()">ARMORY</button>
-        <button onclick="openCharacter()">OPERATORS</button>
-        <button onclick="openSettings()">SETTINGS</button>
-    </nav>
-
-</section>
-
-<!-- GAME -->
-
-<section id="game">
-
-    <canvas id="gameCanvas"></canvas>
-
-    <div id="gameHUD">
-
-        <div id="map">
-            <canvas id="miniCanvas"></canvas>
-        </div>
-
-        <div id="matchInfo" class="hud-box">
-            <div id="modeHUD">DEATHMATCH</div>
-            <strong id="score">0 - 0</strong>
-            <div id="timer">00:00</div>
-        </div>
-
-        <div id="crosshair">+</div>
-
-        <div id="healthBox" class="hud-box">
-            HEALTH <span id="healthText">100</span>
-            <div class="health-bar">
-                <div id="healthFill"></div>
-            </div>
-        </div>
-
-        <div id="weaponBox" class="hud-box">
-            <strong id="weaponName">VOLT-AR</strong>
-            <div id="ammo">30 / 120</div>
-        </div>
-
-        <button id="pause" onclick="pauseGame()">Ⅱ</button>
-
-        <div id="joystick" class="control">
-            <div id="stick"></div>
-        </div>
-
-        <button id="fire" class="control">FIRE</button>
-        <button id="aim" class="control">AIM</button>
-        <button id="reload" class="control">R</button>
-        <button id="jump" class="control">↑</button>
-        <button id="crouch" class="control">↓</button>
-
-    </div>
-
-    <div id="pauseMenu">
-        <h1>PAUSED</h1>
-        <button onclick="resumeGame()">RESUME</button>
-        <button onclick="restartGame()">RESTART</button>
-        <button onclick="exitGame()">EXIT TO LOBBY</button>
-    </div>
-
-</section>
-
+<section class="center">
+<div id="home">
+<svg class="bigLogo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="16" fill="#111820"/><circle cx="50" cy="50" r="34" fill="none" stroke="#ff5032" stroke-width="6"/><path d="M50 4v24M50 72v24M4 50h24M72 50h24" stroke="#ff5032" stroke-width="7" stroke-linecap="round"/><ellipse cx="50" cy="46" rx="20" ry="22" fill="#e8ecec"/><rect x="39" y="62" width="22" height="14" rx="3" fill="#e8ecec"/><circle cx="42" cy="46" r="6" fill="#111820"/><circle cx="58" cy="46" r="6" fill="#111820"/><path d="M50 52l-4 9h8z" fill="#111820"/><path d="M43 66v8M50 66v8M57 66v8" stroke="#111820" stroke-width="3"/></svg>
+<div class="charName">OPERATOR 01 | EMO_G<br><b id="equipped">🔫 VOLT-AR</b></div>
 </div>
 
+<div class="screen" id="armory"><h3>ARMORY - TAP TO EQUIP</h3>
+<button class="card gunBtn active" onclick="equipGun(0,this)">🔫 VOLT-AR<br><small>Damage 25 | Ammo 30</small></button>
+<button class="card gunBtn" onclick="equipGun(1,this)">🔫 RIPTIDE-SM<br><small>Damage 16 | Ammo 40 | Fast</small></button>
+<button class="card gunBtn" onclick="equipGun(2,this)">🔫 THUNDER-8<br><small>Damage 45 | Ammo 8 | Shotgun</small></button>
+<button class="card gunBtn" onclick="equipGun(3,this)">🔫 LONGVIEW<br><small>Damage 80 | Ammo 5 | Sniper</small></button>
+</div>
+
+<div class="screen" id="ops"><h3>OPERATORS</h3>
+<button class="card opBtn active" onclick="pickOp('EMO_G',this)">🪖 EMO_G - Balanced</button>
+<button class="card opBtn" onclick="pickOp('GHOST',this)">🥷 GHOST - Fast movement</button>
+<button class="card opBtn" onclick="pickOp('TANK',this)">🛡️ TANK - 150 HP</button>
+</div>
+
+<div class="screen" id="settings"><h3>SETTINGS</h3>
+<button class="card" onclick="this.textContent='SOUND: OFF'">SOUND: ON</button>
+<button class="card" onclick="this.textContent='VIBRATION: OFF'">VIBRATION: ON</button>
+<p>Sensitivity</p><input type="range" min="1" max="10" value="5" style="width:100%">
+</div>
+
+<div class="screen" id="missions"><h3>MISSIONS</h3>
+<p>🎯 Kill 10 bots - 200 coins</p><br>
+<p>🏆 Win Deathmatch - 300 coins</p><br>
+<p>🔥 Survive Co-op - 250 coins</p>
+</div>
+</section>
+
+<aside class="panel">
+<div class="title">BATTLE MODES</div>
+<button class="menu mode active" onclick="setMode('Deathmatch',this)">DEATHMATCH</button>
+<button class="menu mode" onclick="setMode('Survival',this)">SURVIVAL</button>
+<button class="menu mode" onclick="setMode('Co-op',this)">SURVIVAL CO-OP</button>
+<h3 id="modeName" style="margin:10px 0">DEATHMATCH</h3>
+<small id="modeDesc">Drag left side to move. Hold FIRE to shoot.</small>
+<button class="deploy" onclick="startGame()">DEPLOY ▶</button>
+</aside>
+</div>
+</section>
+
+<section id="game">
+<canvas id="c"></canvas>
+<div class="hud" id="info"><span id="modeHud">DEATHMATCH</span><br><b id="score">KILLS 0</b> <span id="timer">00:00</span></div>
+<div class="hud" id="hp">HP <b id="hpT">100</b></div>
+<div class="hud" id="wep"><b id="wepN">VOLT-AR</b><br><span id="ammoT">30 / 120</span></div>
+<button id="pause" onclick="pauseGame()">Ⅱ</button>
+<div id="joyBase"><div id="stick"></div></div>
+<button id="fire">FIRE</button>
+<button id="reload" onclick="reloadGun()">R</button>
+<div id="pauseMenu"><h1 id="pauseTitle" style="color:#ff6045">PAUSED</h1><button onclick="resumeGame()">RESUME</button><button onclick="startGame()">RESTART</button><button onclick="exitGame()">EXIT TO LOBBY</button></div>
+</section>
+
 <script>
-const canvas=document.getElementById("gameCanvas");
-const ctx=canvas.getContext("2d");
-
-const mini=document.getElementById("miniCanvas");
-const mctx=mini.getContext("2d");
-
-let running=false;
-let paused=false;
-let animationID=0;
-let lastTime=0;
-let elapsed=0;
-let score=0;
-let health=100;
-let ammo=30;
-let reserve=120;
-let shooting=false;
-let aimMode=false;
-let keys={};
-let enemies=[];
-let particles=[];
-let bullets=[];
-let mode="Deathmatch";
-
+let mode='Deathmatch',op='EMO_G';
 const weapons=[
-    {name:"VOLT-AR",ammo:30,reserve:120,damage:25,rate:180},
-    {name:"RIPTIDE-SM",ammo:40,reserve:160,damage:16,rate:100},
-    {name:"THUNDER-8",ammo:8,reserve:48,damage:40,rate:450},
-    {name:"LONGVIEW",ammo:5,reserve:30,damage:75,rate:650}
+{name:'VOLT-AR',ammo:30,reserve:120,damage:25,rate:170},
+{name:'RIPTIDE-SM',ammo:40,reserve:160,damage:16,rate:95},
+{name:'THUNDER-8',ammo:8,reserve:48,damage:45,rate:430},
+{name:'LONGVIEW',ammo:5,reserve:30,damage:80,rate:620}
 ];
-
-let weaponIndex=0;
 let weapon=weapons[0];
-
-const player={
-    x:0,
-    y:0,
-    speed:190,
-    angle:0
-};
-
-let joystick={x:0,y:0};
-let mouse={x:0,y:0};
-
-function resize(){
-    canvas.width=window.innerWidth;
-    canvas.height=window.innerHeight;
-    mini.width=105;
-    mini.height=85;
-}
-
-window.addEventListener("resize",resize);
-resize();
-
-function selectMode(selected){
-    mode=selected;
-
-    document.getElementById("modeName").textContent=selected.toUpperCase();
-
-    document.getElementById("modeDescription").textContent=
-    selected==="Deathmatch"?"Compete against enemy bots.":
-    selected==="Survival"?"Survive waves of enemy bots.":
-    "Team up with friends against enemy bots.";
-
-    document.querySelectorAll(".right-panel .menu-btn").forEach(b=>{
-        b.classList.remove("active");
-    });
-
-    event.target.classList.add("active");
-}
-
-function openArmory(){
-    const choice=prompt(
-        "SELECT WEAPON:\n1. VOLT-AR\n2. RIPTIDE-SM\n3. THUNDER-8\n4. LONGVIEW"
-    );
-
-    if(choice>=1&&choice<=4){
-        weaponIndex=Number(choice)-1;
-        weapon=weapons[weaponIndex];
-        ammo=weapon.ammo;
-        reserve=weapon.reserve;
-        alert("EQUIPPED: "+weapon.name);
-    }
-}
-
-function openCharacter(){
-    alert("OPERATOR 01: EMO_G\nMore operators can be added later.");
-}
-
-function openSettings(){
-    alert("DEATH STRYKE SETTINGS\n\nLandscape gameplay\nSound effects enabled\nMobile controls enabled");
-}
-
-function showHelp(){
-    alert("MISSION: Enter the arena, compete and earn points.");
-}
-
-function showLobby(){
-    document.getElementById("lobby").style.display="flex";
-    document.getElementById("game").style.display="none";
-    stopGame();
-}
-
-function startGame(){
-    document.getElementById("lobby").style.display="none";
-    document.getElementById("game").style.display="block";
-    document.getElementById("gameHUD").style.display="block";
-
-    resize();
-
-    player.x=0;
-    player.y=0;
-    player.angle=0;
-
-    health=100;
-    score=0;
-    elapsed=0;
-    ammo=weapon.ammo;
-    reserve=weapon.reserve;
-
-    enemies=[];
-    bullets=[];
-    particles=[];
-
-    for(let i=0;i<7;i++){
-        spawnEnemy();
-    }
-
-    document.getElementById("modeHUD").textContent=mode.toUpperCase();
-
-    paused=false;
-    running=true;
-    lastTime=performance.now();
-
-    cancelAnimationFrame(animationID);
-    animationID=requestAnimationFrame(loop);
-}
-
-function stopGame(){
-    running=false;
-    cancelAnimationFrame(animationID);
-}
-
-function pauseGame(){
-    if(!running)return;
-    paused=true;
-    document.getElementById("pauseMenu").style.display="flex";
-}
-
-function resumeGame(){
-    paused=false;
-    document.getElementById("pauseMenu").style.display="none";
-    lastTime=performance.now();
-    animationID=requestAnimationFrame(loop);
-}
-
-function restartGame(){
-    document.getElementById("pauseMenu").style.display="none";
-    startGame();
-}
-
-function exitGame(){
-    document.getElementById("pauseMenu").style.display="none";
-    showLobby();
-}
-
-function spawnEnemy(){
-    enemies.push({
-        x:(Math.random()-.5)*1100,
-        y:(Math.random()-.5)*850,
-        health:100,
-        speed:65+Math.random()*25,
-        angle:0
-    });
-}
-
-function shoot(){
-    if(!running||paused||ammo<=0)return;
-
-    ammo--;
-
-    bullets.push({
-        x:player.x,
-        y:player.y,
-        angle:player.angle,
-        life:1.2,
-        damage:weapon.damage
-    });
-
-    updateHUD();
-}
-
-function reload(){
-    if(ammo>=weapon.ammo||reserve<=0)return;
-
-    const amount=Math.min(weapon.ammo-ammo,reserve);
-
-    ammo+=amount;
-    reserve-=amount;
-
-    updateHUD();
-}
-
-function updateHUD(){
-    document.getElementById("healthText").textContent=Math.max(0,Math.round(health));
-    document.getElementById("healthFill").style.width=Math.max(0,health)+"%";
-    document.getElementById("ammo").textContent=ammo+" / "+reserve;
-    document.getElementById("weaponName").textContent=weapon.name;
-    document.getElementById("score").textContent=score+" - "+enemies.length;
-}
-
-function update(dt){
-    elapsed+=dt;
-
-    let dx=0;
-    let dy=0;
-
-    if(keys["w"]||keys["ArrowUp"])dy--;
-    if(keys["s"]||keys["ArrowDown"])dy++;
-    if(keys["a"]||keys["ArrowLeft"])dx--;
-    if(keys["d"]||keys["ArrowRight"])dx++;
-
-    dx+=joystick.x;
-    dy+=joystick.y;
-
-    const length=Math.hypot(dx,dy);
-
-    if(length>0){
-        player.x+=dx/length*player.speed*dt;
-        player.y+=dy/length*player.speed*dt;
-    }
-
-    if(!aimMode){
-        player.angle=Math.atan2(mouse.y-canvas.height/2,mouse.x-canvas.width/2);
-    }
-
-    enemies.forEach(enemy=>{
-        const ex=player.x-enemy.x;
-        const ey=player.y-enemy.y;
-        const distance=Math.hypot(ex,ey);
-
-        if(distance>35){
-            enemy.x+=ex/distance*enemy.speed*dt;
-            enemy.y+=ey/distance*enemy.speed*dt;
-        }else{
-            health-=8*dt;
-        }
-
-        enemy.angle=Math.atan2(ey,ex);
-    });
-
-    bullets.forEach(bullet=>{
-        bullet.x+=Math.cos(bullet.angle)*650*dt;
-        bullet.y+=Math.sin(bullet.angle)*650*dt;
-        bullet.life-=dt;
-
-        for(let i=enemies.length-1;i>=0;i--){
-            const enemy=enemies[i];
-
-            if(Math.hypot(bullet.x-enemy.x,bullet.y-enemy.y)<22){
-                enemy.health-=bullet.damage;
-                bullet.life=0;
-
-                if(enemy.health<=0){
-                    enemies.splice(i,1);
-                    score++;
-                    if(mode!=="Deathmatch"||enemies.length<12){
-                        spawnEnemy();
-                    }
-                }
-                break;
-            }
-        }
-    });
-
-    bullets=bullets.filter(b=>b.life>0);
-
-    particles.forEach(p=>{
-        p.x+=p.vx*dt;
-        p.y+=p.vy*dt;
-        p.life-=dt;
-    });
-
-    particles=particles.filter(p=>p.life>0);
-
-    if(health<=0){
-        health=0;
-        updateHUD();
-        paused=true;
-        document.getElementById("pauseMenu").style.display="flex";
-        document.querySelector("#pauseMenu h1").textContent="MATCH OVER";
-    }
-
-    updateHUD();
-
-    document.getElementById("timer").textContent=
-    Math.floor(elapsed/60).toString().padStart(2,"0")+":"+
-    Math.floor(elapsed%60).toString().padStart(2,"0");
-}
-
-function draw(){
-    const w=canvas.width;
-    const h=canvas.height;
-
-    ctx.clearRect(0,0,w,h);
-
-    ctx.save();
-
-    ctx.translate(w/2,h/2);
-    ctx.translate(-player.x,-player.y);
-
-    // ARENA FLOOR
-
-    ctx.fillStyle="#25343a";
-    ctx.fillRect(player.x-w,player.y-h,w*2,h*2);
-
-    // FLOOR GRID
-
-    ctx.strokeStyle="rgba(150,180,180,.12)";
-    ctx.lineWidth=1;
-
-    for(let x=-1500;x<1500;x+=80){
-        ctx.beginPath();
-        ctx.moveTo(x,-1200);
-        ctx.lineTo(x,1200);
-        ctx.stroke();
-    }
-
-    for(let y=-1200;y<1200;y+=80){
-        ctx.beginPath();
-        ctx.moveTo(-1500,y);
-        ctx.lineTo(1500,y);
-        ctx.stroke();
-    }
-
-    // ARENA WALLS
-
-    ctx.fillStyle="#52616a";
-
-    for(let i=-3;i<=3;i++){
-        ctx.fillRect(i*350-30,-500,160,45);
-        ctx.fillRect(i*350-30,455,160,45);
-    }
-
-    // BULLETS
-
-    bullets.forEach(b=>{
-        ctx.fillStyle="#ffd477";
-        ctx.beginPath();
-        ctx.arc(b.x,b.y,5,0,Math.PI*2);
-        ctx.fill();
-    });
-
-    // ENEMIES
-
-    enemies.forEach(e=>{
-        ctx.save();
-        ctx.translate(e.x,e.y);
-        ctx.rotate(e.angle);
-
-        ctx.fillStyle="#172329";
-        ctx.fillRect(-14,-14,28,28);
-
-        ctx.fillStyle="#e34e3f";
-        ctx.fillRect(-9,-20,18,9);
-
-        ctx.fillStyle="#ffb4a1";
-        ctx.fillRect(5,-5,20,8);
-
-        ctx.restore();
-
-        ctx.fillStyle="#111";
-        ctx.fillRect(e.x-20,e.y-30,40,5);
-
-        ctx.fillStyle="#e64a3b";
-        ctx.fillRect(e.x-20,e.y-30,40*(e.health/100),5);
-    });
-
-    // PLAYER
-
-    ctx.save();
-    ctx.translate(player.x,player.y);
-    ctx.rotate(player.angle);
-
-    ctx.fillStyle="#111d25";
-    ctx.beginPath();
-    ctx.arc(0,0,20,0,Math.PI*2);
-    ctx.fill();
-
-    ctx.fillStyle="#6b8588";
-    ctx.fillRect(-12,-14,24,28);
-
-    ctx.fillMath.PI*2);
-    ctx.fill();
-
-    // Energy gun
-
-    ctx.fillStyle="#60798d";
-    ctx.fillRect(10,-5,28,10);
-
-    ctx.fillStyle="#55eaff";
-    ctx.fillRect(18,-3,18,6);
-
-    ctx.restore();
-
-}
-
-function render() {
-
-    drawArena();
-
-    enemies.forEach(e=>{
-
-        ctx.shadowBlur=15;
-        ctx.shadowColor="#ffae64";
-
-        ctx.fillStyle="#ff9e54";
-
-        ctx.beginPath();
-        ctx.arc(e.x,e.y,e.radius+Math.sin(e.phase)*2,0,Math.PI*2);
-        ctx.fill();
-
-        ctx.shadowBlur=0;
-
-        ctx.fillStyle="#402923";
-        ctx.fillRect(e.x-5,e.y-3,10,6);
-
-    });
-
-    bullets.forEach(b=>{
-
-        ctx.strokeStyle="#55eaff";
-        ctx.lineWidth=4;
-
-        ctx.beginPath();
-        ctx.moveTo(b.x,b.y);
-        ctx.lineTo(b.x-b.vx*2,b.y-b.vy*2);
-        ctx.stroke();
-
-    });
-
-    particles.forEach(p=>{
-
-        ctx.globalAlpha=p.life/20;
-        ctx.fillStyle="#ffc17c";
-        ctx.fillRect(p.x,p.y,4,4);
-
-    });
-
-    ctx.globalAlpha=1;
-
-    drawPlayer();
-
-}
-
-let lastTime=0;
-
-function loop(time) {
-
-    if(!running) return;
-
-    update();
-    render();
-
-    requestAnimationFrame(loop);
-
-}
-
-function pauseGame() {
-
-    running=false;
-
-    document.getElementById("pause").style.display="flex";
-
-}
-
-function resumeGame() {
-
-    document.getElementById("pause").style.display="none";
-
-    running=true;
-
-    requestAnimationFrame(loop);
-
-}
-
-function exitGame() {
-
-    running=false;
-
-    document.getElementById("pause").style.display="none";
-    document.getElementById("game").style.display="none";
-    document.getElementById("lobby").style.display="flex";
-
-}
-
-document.addEventListener("keydown",e=>{
-
-    keys[e.key]=true;
-
-});
-
-document.addEventListener("keyup",e=>{
-
-    keys[e.key]=false;
-
-});
-
-canvas.addEventListener("pointermove",e=>{
-
-    const rect=canvas.getBoundingClientRect();
-
-    aim.x=e.clientX-rect.left;
-    aim.y=e.clientY-rect.top;
-
-});
-
-canvas.addEventListener("pointerdown",e=>{
-
-    firing=true;
-
-    const rect=canvas.getBoundingClientRect();
-
-    aim.x=e.clientX-rect.left;
-    aim.y=e.clientY-rect.top;
-
-});
-
-window.addEventListener("pointerup",()=>firing=false);
-
-document.getElementById("fire").addEventListener("pointerdown",e=>{
-
-    e.preventDefault();
-    firing=true;
-
-});
-
-document.getElementById("fire").addEventListener("pointerup",()=>firing=false);
-
-const base=document.getElementById("joystick");
-const knob=document.getElementById("knob");
-
-let dragging=false;
-
-base.addEventListener("pointerdown",e=>{
-
-    dragging=true;
-    base.setPointerCapture(e.pointerId);
-    moveStick(e);
-
-});
-
-base.addEventListener("pointermove",e=>{
-
-    if(dragging) moveStick(e);
-
-});
-
-function moveStick(e) {
-
-    const rect=base.getBoundingClientRect();
-
-    let x=e.clientX-rect.left-55;
-    let y=e.clientY-rect.top-55;
-
-    let length=Math.hypot(x,y);
-
-    if(length>35) {
-
-        x=x/length*35;
-        y=y/length*35;
-
-    }
-
-    joystick.x=x/35;
-    joystick.y=y/35;
-
-    knob.style.transform=`translate(${x}px,${y}px)`;
-
-}
-
-function resetStick() {
-
-    dragging=false;
-
-    joystick.x=0;
-    joystick.y=0;
-
-    knob.style.transform="";
-
-}
-
-base.addEventListener("pointerup",resetStick);
-base.addEventListener("pointercancel",resetStick);
-
-function armory() {
-
-    let choice=prompt(
-        "Choose weapon:\n1. VOLT-AR\n2. RIPTIDE-SM\n3. THUNDER-8\n4. LONGVIEW"
-    );
-
-    const options=["VOLT-AR","RIPTIDE-SM","THUNDER-8","LONGVIEW"];
-
-    if(options[Number(choice)-1]) {
-
-        weapon=options[Number(choice)-1];
-
-        ammo=weapons[weapon].ammo;
-
-        alert("Equipped "+weapon);
-
-    }
-
-}
-
-function settings() {
-
-    alert("DEATH STRYKE SETTINGS\n\nUse WASD or arrow keys to move.\nMouse to aim.\nTap FIRE to shoot.");
-
-}
-
+function equipGun(i,btn){weapon=weapons[i];document.getElementById('equipped').textContent='🔫 '+weapon.name;document.querySelectorAll('.gunBtn').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+function pickOp(name,btn){op=name;document.querySelectorAll('.opBtn').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+function showScreen(id,btn){document.querySelectorAll('.menu:not(.mode)').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById('home').style.display=id==='home'?'block':'none';document.querySelectorAll('.screen').forEach(s=>s.style.display=s.id===id?'block':'none')}
+function setMode(m,btn){mode=m;document.querySelectorAll('.mode').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById('modeName').textContent=m.toUpperCase();document.getElementById('modeDesc').textContent=m==='Co-op'?'You + ally bot vs enemies. Drag left to move.':'Drag left side to move. Hold FIRE to shoot.'}
+
+const canvas=document.getElementById('c'),ctx=canvas.getContext('2d');
+const lobby=document.getElementById('lobby'),game=document.getElementById('game');
+let running=false,paused=false,last=0,time=0,kills=0,hp=100,ammo=30,reserve=120;
+let px=0,py=0,angle=0,moveX=0,moveY=0,enemies=[],bullets=[],ally=null;
+let fireTimer=null,moveId=null,moveStart=null;
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight}
+addEventListener('resize',resize);resize();
+function spawnEnemy(){let a=Math.random()*Math.PI*2;enemies.push({x:px+Math.cos(a)*430,y:py+Math.sin(a)*310,h:100,speed:70+Math.random()*40})}
+function startGame(){lobby.style.display='none';game.style.display='block';document.getElementById('pauseMenu').style.display='none';resize();px=0;py=0;kills=0;time=0;hp=op==='TANK'?150:100;ammo=weapon.ammo;reserve=weapon.reserve;enemies=[];bullets=[];ally=mode==='Co-op'?{x:70,y:70}:null;for(let i=0;i<6;i++)spawnEnemy();document.getElementById('modeHud').textContent=mode.toUpperCase();paused=false;running=true;last=performance.now();requestAnimationFrame(loop)}
+function pauseGame(){paused=true;document.getElementById('pauseTitle').textContent='PAUSED';document.getElementById('pauseMenu').style.display='flex'}
+function resumeGame(){paused=false;document.getElementById('pauseMenu').style.display='none';last=performance.now();requestAnimationFrame(loop)}
+function exitGame(){running=false;game.style.display='none';lobby.style.display='flex'}
+function reloadGun(){let n=Math.min(weapon.ammo-ammo,reserve);ammo+=n;reserve-=n}
+function shoot(){if(!running||paused)return;if(ammo<=0){reloadGun();return}let target=null,best=99999;enemies.forEach(e=>{let d=Math.hypot(e.x-px,e.y-py);if(d<best){best=d;target=e}});if(target)angle=Math.atan2(target.y-py,target.x-px);ammo--;bullets.push({x:px,y:py,a:angle,life:1.2})}
+const fireBtn=document.getElementById('fire');
+fireBtn.addEventListener('touchstart',e=>{e.preventDefault();e.stopPropagation();shoot();clearInterval(fireTimer);fireTimer=setInterval(shoot,weapon.rate)},{passive:false});
+fireBtn.addEventListener('touchend',e=>{e.preventDefault();clearInterval(fireTimer)},{passive:false});
+fireBtn.addEventListener('mousedown',()=>{shoot();fireTimer=setInterval(shoot,weapon.rate)});
+fireBtn.addEventListener('mouseup',()=>clearInterval(fireTimer));
+game.addEventListener('touchstart',e=>{for(let t of e.changedTouches){if(t.clientX<innerWidth/2&&moveId===null){moveId=t.identifier;moveStart={x:t.clientX,y:t.clientY};let j=document.getElementById('joyBase');j.style.left=(t.clientX-55)+'px';j.style.top=(t.clientY-55)+'px';j.style.bottom='auto'}}},{passive:true});
+game.addEventListener('touchmove',e=>{for(let t of e.changedTouches){if(t.identifier===moveId){let dx=t.clientX-moveStart.x,dy=t.clientY-moveStart.y,d=Math.hypot(dx,dy);if(d>5){moveX=dx/Math.max(d,45);moveY=dy/Math.max(d,45);angle=Math.atan2(dy,dx);let c=Math.min(34,d),s=document.getElementById('stick');s.style.left=32+dx/d*c+'px';s.style.top=32+dy/d*c+'px'}}else if(t.clientX>innerWidth/2){angle=Math.atan2(t.clientY-innerHeight/2,t.clientX-innerWidth/2)}}},{passive:true});
+function endTouch(e){for(let t of e.changedTouches){if(t.identifier===moveId){moveId=null;moveX=0;moveY=0;let s=document.getElementById('stick');s.style.left='32px';s.style.top='32px'}}}
+game.addEventListener('touchend',endTouch);game.addEventListener('touchcancel',endTouch);
+let keys={};addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+
+function loop(t){if(!running||paused)return;let dt=Math.min(.033,(t-last)/1000||.016);last=t;time+=dt;
+let kx=(keys['d']?1:0)-(keys['a']?1:0),ky=(keys['s']?1:0)-(keys['w']?1:0);
+let speed=op==='GHOST'?250:205;px+=(moveX+kx)*speed*dt;py+=(moveY+ky)*speed*dt;
+enemies.forEach(e=>{let dx=px-e.x,dy=py-e.y,d=Math.hypot(dx,dy)||1;if(d>40){e.x+=dx/d*e.speed*dt;e.y+=dy/d*e.speed*dt}else{hp-=10*dt}});
+if(ally){ally.x+=(px+75-ally.x)*dt*2.5;ally.y+=(py+55-ally.y)*dt*2.5;if(Math.random()<dt*2.5&&enemies[0])bullets.push({x:ally.x,y:ally.y,a:Math.atan2(enemies[0].y-ally.y,enemies[0].x-ally.x),life:1.2})}
+bullets.forEach(b=>{b.x+=Math.cos(b.a)*720*dt;b.y+=Math.sin(b.a)*720*dt;b.life-=dt;for(let i=enemies.length-1;i>=0;i--){if(Math.hypot(b.x-enemies[i].x,b.y-enemies[i].y)<26){enemies[i].h-=weapon.damage;b.life=0;if(enemies[i].h<=0){enemies.splice(i,1);kills++;spawnEnemy()}break}}});
+bullets=bullets.filter(b=>b.life>0);
+document.getElementById('hpT').textContent=Math.max(0,Math.round(hp));
+document.getElementById('ammoT').textContent=ammo+' / '+reserve;
+document.getElementById('wepN').textContent=weapon.name;
+document.getElementById('score').textContent='KILLS '+kills;
+document.getElementById('timer').textContent=String(Math.floor(time/60)).padStart(2,'0')+':'+String(Math.floor(time%60)).padStart(2,'0');
+if(hp<=0){hp=0;paused=true;document.getElementById('pauseTitle').textContent='MATCH OVER - KILLS '+kills;document.getElementById('pauseMenu').style.display='flex'}
+draw();requestAnimationFrame(loop)}
+
+function draw(){let w=canvas.width,h=canvas.height;ctx.fillStyle='#2a3a40';ctx.fillRect(0,0,w,h);ctx.save();ctx.translate(w/2-px,h/2-py);
+ctx.strokeStyle='rgba(255,255,255,.12)';ctx.lineWidth=1;
+for(let i=-1600;i<1600;i+=80){ctx.beginPath();ctx.moveTo(i,-1200);ctx.lineTo(i,1200);ctx.stroke();ctx.beginPath();ctx.moveTo(-1600,i);ctx.lineTo(1600,i);ctx.stroke()}
+ctx.fillStyle='#5a6b73';for(let i=-3;i<=3;i++){ctx.fillRect(i*350,-470,180,48);ctx.fillRect(i*350,425,180,48);ctx.fillRect(i*320-220,-130,48,180)}
+bullets.forEach(b=>{ctx.fillStyle='#ffd477';ctx.beginPath();ctx.arc(b.x,b.y,5,0,Math.PI*2);ctx.fill()});
+enemies.forEach(e=>{ctx.save();ctx.translate(e.x,e.y);ctx.rotate(Math.atan2(py-e.y,px-e.x));ctx.fillStyle='#222';ctx.fillRect(-16,-16,32,32);ctx.fillStyle='#e34e3f';ctx.beginPath();ctx.arc(0,0,12,0,Math.PI*2);ctx.fill();ctx.fillStyle='#111';ctx.fillRect(9,-4,28,8);ctx.restore();ctx.fillStyle='#111';ctx.fillRect(e.x-21,e.y-31,42,6);ctx.fillStyle='#e64a3b';ctx.fillRect(e.x-21,e.y-31,42*Math.max(0,e.h)/100,6)});
+if(ally){ctx.fillStyle='#37d47c';ctx.beginPath();ctx.arc(ally.x,ally.y,18,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.font='11px Arial';ctx.fillText('ALLY',ally.x-16,ally.y-24)}
+ctx.save();ctx.translate(px,py);ctx.rotate(angle);ctx.fillStyle='#31556e';ctx.beginPath();ctx.arc(0,0,21,0,Math.PI*2);ctx.fill();ctx.fillStyle='#e8c39e';ctx.beginPath();ctx.arc(0,0,11,0,Math.PI*2);ctx.fill();ctx.fillStyle='#111';ctx.fillRect(13,-4,36,8);ctx.restore();
+ctx.restore();ctx.fillStyle='#fff';ctx.font='22px Arial';ctx.fillText('+',w/2-6,h/2+7)}
 </script>
-
 </body>
 </html>
