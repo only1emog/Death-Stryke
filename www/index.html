@@ -1,142 +1,177 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>DEATH STRYKE | EMO_G</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:none;font-family:Arial,sans-serif}
 body{background:#080b11;color:#fff;overflow:hidden;width:100vw;height:100dvh}
-button{color:#fff;border:1px solid #536477;background:#192431;padding:10px 12px;font-weight:bold;border-radius:5px;cursor:pointer}
+button{color:#fff;border:1px solid #536477;background:#192431;padding:10px;font-weight:bold;border-radius:6px}
 button:active,.active{background:#42251f!important;border-color:#ff6549!important}
 #lobby{height:100%;display:flex;flex-direction:column;background:radial-gradient(circle at 50% 45%,#40515d,#0a0f16 72%)}
-.top{height:48px;display:flex;justify-content:space-between;align-items:center;padding:0 14px;background:rgba(0,0,0,.65);border-bottom:1px solid #384653}
-.brand{display:flex;align-items:center;gap:10px}
-.logoPic{width:38px;height:38px;border-radius:8px;box-shadow:0 0 14px rgba(255,80,50,.7)}
-.logo{color:#ff6247;font-weight:900;letter-spacing:3px;font-size:20px}
-.profile{font-size:11px;display:flex;gap:12px}
-.main{flex:1;min-height:0;display:grid;grid-template-columns:165px 1fr 205px;gap:10px;padding:10px}
-.panel{background:rgba(5,10,17,.85);border:1px solid #354555;padding:10px;border-radius:8px;overflow:auto}
-.title{color:#ff684e;font-size:11px;letter-spacing:2px;margin-bottom:10px}
-.menu{width:100%;text-align:left;margin-bottom:7px}
-.center{border:1px solid #384a5c;border-radius:8px;background:radial-gradient(ellipse at 50% 78%,#65747b,#141e28 65%);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;text-align:center}
-.bigLogo{width:150px;height:150px;filter:drop-shadow(0 14px 18px #000)}
-.charName{letter-spacing:2px;font-size:12px;margin-top:6px}
-.screen{display:none;width:92%;max-height:94%;overflow:auto;background:rgba(5,10,17,.95);border:1px solid #ff6549;border-radius:8px;padding:14px;text-align:left}
-.screen h3{color:#ff684e;letter-spacing:2px;margin-bottom:10px}
-.card{width:100%;text-align:left;margin-bottom:8px;padding:12px}
-.deploy{width:100%;background:linear-gradient(90deg,#b93127,#ff6544);border:none;font-size:17px;padding:14px;margin-top:10px;letter-spacing:2px}
-#game{display:none;position:fixed;inset:0;background:#18242a}
+.top{height:48px;display:flex;justify-content:space-between;align-items:center;padding:0 12px;background:rgba(0,0,0,.65)}
+.logo{color:#ff6247;font-weight:900;letter-spacing:2px}
+.main{flex:1;min-height:0;display:grid;grid-template-columns:130px 1fr 160px;gap:8px;padding:8px}
+.panel{background:rgba(5,10,17,.85);border:1px solid #354555;padding:8px;border-radius:8px;overflow:auto}
+.title{color:#ff684e;font-size:11px;letter-spacing:2px;margin-bottom:8px}
+.menu,.card{width:100%;text-align:left;margin-bottom:7px}
+.center{border:1px solid #384a5c;border-radius:8px;background:radial-gradient(ellipse at 50% 78%,#65747b,#141e28 65%);display:flex;align-items:center;justify-content:center;overflow:hidden;text-align:center;padding:8px}
+.screen{display:none;width:96%;max-height:96%;overflow:auto;background:rgba(5,10,17,.95);border:1px solid #ff6549;border-radius:8px;padding:12px;text-align:left}
+.screen h3{color:#ff684e;margin-bottom:10px}
+.deploy{width:100%;background:linear-gradient(90deg,#b93127,#ff6544);border:none;font-size:16px;padding:14px;margin-top:10px}
+#game{display:none;position:fixed;inset:0;background:#87b5c9}
 canvas{width:100%;height:100%;display:block}
-.hud{position:absolute;background:rgba(0,0,0,.65);border:1px solid #52616c;padding:7px 10px;border-radius:5px;font-size:12px;pointer-events:none}
-#info{top:10px;left:50%;transform:translateX(-50%);text-align:center}
-#hp{left:16px;bottom:16px}
-#wep{right:122px;bottom:16px;text-align:right}
-#joyBase{position:absolute;width:110px;height:110px;border:2px solid rgba(255,255,255,.5);border-radius:50%;left:25px;bottom:58px;pointer-events:none}
-#stick{position:absolute;width:46px;height:46px;background:rgba(255,255,255,.75);border-radius:50%;left:32px;top:32px}
-#fire{position:absolute;right:24px;bottom:58px;width:82px;height:82px;border-radius:50%;background:rgba(220,55,39,.88);font-size:15px}
-#reload{position:absolute;right:120px;bottom:58px;width:54px;height:54px;border-radius:50%}
-#pause{position:absolute;top:10px;right:10px}
+.hud{position:absolute;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.5);padding:6px 9px;border-radius:5px;font-size:12px;pointer-events:none}
+#info{top:8px;left:50%;transform:translateX(-50%);text-align:center}
+#hpBar{width:150px;height:10px;background:#333;margin-top:4px}#hpFill{height:100%;width:100%;background:#3ee06f}
+#wep{right:10px;top:8px;text-align:right}
+#joyBase{position:absolute;width:110px;height:110px;border:2px solid rgba(255,255,255,.6);border-radius:50%;left:22px;bottom:52px;pointer-events:none}
+#stick{position:absolute;width:46px;height:46px;background:rgba(255,255,255,.8);border-radius:50%;left:32px;top:32px}
+.btn{position:absolute;border-radius:50%;background:rgba(0,0,0,.45)}
+#fire{right:22px;bottom:52px;width:84px;height:84px;background:rgba(220,55,39,.9)}
+#jet{right:118px;bottom:52px;width:62px;height:62px}
+#reload{right:118px;bottom:126px;width:52px;height:52px}
+#pause{position:absolute;top:8px;left:8px}
 #pauseMenu{display:none;position:absolute;inset:0;background:rgba(0,0,0,.88);align-items:center;justify-content:center;flex-direction:column;gap:12px;z-index:5}
-#rotate{display:none;position:fixed;inset:0;background:#080b11;z-index:99;align-items:center;justify-content:center;text-align:center;font-size:20px}
-@media(orientation:portrait){#rotate{display:flex}}
-</style>
-</head>
-<body>
-<div id="rotate"><div>📱<br>ROTATE PHONE TO LANDSCAPE<br><small>DEATH STRYKE</small></div></div>
+@media(max-width:650px){.main{grid-template-columns:96px 1fr 118px}.logo{font-size:13px}button{font-size:11px;padding:8px}}
+</style></head><body>
 
 <section id="lobby">
-<header class="top">
-<div class="brand">
-<svg class="logoPic" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="16" fill="#111820"/><circle cx="50" cy="50" r="34" fill="none" stroke="#ff5032" stroke-width="6"/><path d="M50 4v24M50 72v24M4 50h24M72 50h24" stroke="#ff5032" stroke-width="7" stroke-linecap="round"/><ellipse cx="50" cy="46" rx="20" ry="22" fill="#e8ecec"/><rect x="39" y="62" width="22" height="14" rx="3" fill="#e8ecec"/><circle cx="42" cy="46" r="6" fill="#111820"/><circle cx="58" cy="46" r="6" fill="#111820"/><path d="M50 52l-4 9h8z" fill="#111820"/><path d="M43 66v8M50 66v8M57 66v8" stroke="#111820" stroke-width="3"/></svg>
-<div class="logo">DEATH STRYKE</div>
-</div>
-<div class="profile"><span>EMO_G</span><span>LVL 01</span><span>🪙 500</span></div>
-</header>
-
+<header class="top"><div class="logo">💀 DEATH STRYKE</div><div style="font-size:11px">EMO_G &nbsp; LVL 01 &nbsp; 🪙 <span id="coins">500</span></div></header>
 <div class="main">
-<aside class="panel">
-<div class="title">MAIN MENU</div>
+<aside class="panel"><div class="title">MENU</div>
 <button class="menu active" onclick="showScreen('home',this)">HOME</button>
 <button class="menu" onclick="showScreen('armory',this)">ARMORY</button>
 <button class="menu" onclick="showScreen('ops',this)">OPERATORS</button>
 <button class="menu" onclick="showScreen('settings',this)">SETTINGS</button>
-<button class="menu" onclick="showScreen('missions',this)">MISSIONS</button>
-</aside>
+<button class="menu" onclick="showScreen('missions',this)">MISSIONS</button></aside>
 
 <section class="center">
-<div id="home">
-<svg class="bigLogo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="16" fill="#111820"/><circle cx="50" cy="50" r="34" fill="none" stroke="#ff5032" stroke-width="6"/><path d="M50 4v24M50 72v24M4 50h24M72 50h24" stroke="#ff5032" stroke-width="7" stroke-linecap="round"/><ellipse cx="50" cy="46" rx="20" ry="22" fill="#e8ecec"/><rect x="39" y="62" width="22" height="14" rx="3" fill="#e8ecec"/><circle cx="42" cy="46" r="6" fill="#111820"/><circle cx="58" cy="46" r="6" fill="#111820"/><path d="M50 52l-4 9h8z" fill="#111820"/><path d="M43 66v8M50 66v8M57 66v8" stroke="#111820" stroke-width="3"/></svg>
-<div class="charName">OPERATOR 01 | EMO_G<br><b id="equipped">🔫 VOLT-AR</b></div>
-</div>
-
-<div class="screen" id="armory"><h3>ARMORY - TAP TO EQUIP</h3>
+<div id="home"><div style="font-size:74px">💀</div><b>OPERATOR 01 | EMO_G</b><br><span id="equipped">🔫 VOLT-AR</span><br><small>OFFLINE • 1 PLAYER • BOTS</small></div>
+<div class="screen" id="armory"><h3>ARMORY</h3>
 <button class="card gunBtn active" onclick="equipGun(0,this)">🔫 VOLT-AR<br><small>Damage 25 | Ammo 30</small></button>
 <button class="card gunBtn" onclick="equipGun(1,this)">🔫 RIPTIDE-SM<br><small>Damage 16 | Ammo 40 | Fast</small></button>
-<button class="card gunBtn" onclick="equipGun(2,this)">🔫 THUNDER-8<br><small>Damage 45 | Ammo 8 | Shotgun</small></button>
-<button class="card gunBtn" onclick="equipGun(3,this)">🔫 LONGVIEW<br><small>Damage 80 | Ammo 5 | Sniper</small></button>
-</div>
-
+<button class="card gunBtn" onclick="equipGun(2,this)">🔫 THUNDER-8<br><small>Damage 45 | Ammo 8</small></button>
+<button class="card gunBtn" onclick="equipGun(3,this)">🔫 LONGVIEW<br><small>Damage 80 | Ammo 5</small></button></div>
 <div class="screen" id="ops"><h3>OPERATORS</h3>
 <button class="card opBtn active" onclick="pickOp('EMO_G',this)">🪖 EMO_G - Balanced</button>
-<button class="card opBtn" onclick="pickOp('GHOST',this)">🥷 GHOST - Fast movement</button>
-<button class="card opBtn" onclick="pickOp('TANK',this)">🛡️ TANK - 150 HP</button>
-</div>
-
+<button class="card opBtn" onclick="pickOp('GHOST',this)">🥷 GHOST - Fast</button>
+<button class="card opBtn" onclick="pickOp('TANK',this)">🛡️ TANK - 150 HP</button></div>
 <div class="screen" id="settings"><h3>SETTINGS</h3>
-<button class="card" onclick="this.textContent='SOUND: OFF'">SOUND: ON</button>
-<button class="card" onclick="this.textContent='VIBRATION: OFF'">VIBRATION: ON</button>
-<p>Sensitivity</p><input type="range" min="1" max="10" value="5" style="width:100%">
-</div>
-
+<button class="card" onclick="toggleSet(this,'SOUND')">SOUND: ON</button>
+<button class="card" onclick="toggleSet(this,'VIBRATION')">VIBRATION: ON</button>
+<p>Sensitivity <span id="sensVal">5</span></p><input id="sens" type="range" min="1" max="10" value="5" style="width:100%" oninput="sensVal.textContent=this.value"></div>
 <div class="screen" id="missions"><h3>MISSIONS</h3>
-<p>🎯 Kill 10 bots - 200 coins</p><br>
-<p>🏆 Win Deathmatch - 300 coins</p><br>
-<p>🔥 Survive Co-op - 250 coins</p>
-</div>
+<button class="card" onclick="claim(this,200)">🎯 Kill 10 bots - Claim 200 🪙</button>
+<button class="card" onclick="claim(this,300)">🏆 Reach Level 5 - Claim 300 🪙</button>
+<button class="card" onclick="claim(this,250)">🔥 Survive 2 mins - Claim 250 🪙</button></div>
 </section>
 
-<aside class="panel">
-<div class="title">BATTLE MODES</div>
-<button class="menu mode active" onclick="setMode('Deathmatch',this)">DEATHMATCH</button>
-<button class="menu mode" onclick="setMode('Survival',this)">SURVIVAL</button>
-<button class="menu mode" onclick="setMode('Co-op',this)">SURVIVAL CO-OP</button>
-<h3 id="modeName" style="margin:10px 0">DEATHMATCH</h3>
-<small id="modeDesc">Drag left side to move. Hold FIRE to shoot.</small>
-<button class="deploy" onclick="startGame()">DEPLOY ▶</button>
-</aside>
-</div>
-</section>
+<aside class="panel"><div class="title">SINGLE PLAYER</div>
+<button class="menu mode active" onclick="setDiff(1,this)">NORMAL</button>
+<button class="menu mode" onclick="setDiff(1.5,this)">HARD</button>
+<button class="menu mode" onclick="setDiff(2,this)">INSANE</button>
+<small>Left stick: move<br>JET: fly up<br>FIRE: shoot nearest bot<br>Bots get harder every level.</small>
+<button class="deploy" onclick="startGame()">DEPLOY ▶</button></aside>
+</div></section>
 
-<section id="game">
-<canvas id="c"></canvas>
-<div class="hud" id="info"><span id="modeHud">DEATHMATCH</span><br><b id="score">KILLS 0</b> <span id="timer">00:00</span></div>
-<div class="hud" id="hp">HP <b id="hpT">100</b></div>
-<div class="hud" id="wep"><b id="wepN">VOLT-AR</b><br><span id="ammoT">30 / 120</span></div>
+<section id="game"><canvas id="c"></canvas>
 <button id="pause" onclick="pauseGame()">Ⅱ</button>
+<div class="hud" id="info"><b>EMO_G</b> | <span id="score">KILLS 0</span> | LVL <span id="lvl">1</span> | <span id="timer">00:00</span><div id="hpBar"><div id="hpFill"></div></div></div>
+<div class="hud" id="wep"><b id="wepN">VOLT-AR</b><br><span id="ammoT">30 / 120</span></div>
 <div id="joyBase"><div id="stick"></div></div>
-<button id="fire">FIRE</button>
-<button id="reload" onclick="reloadGun()">R</button>
+<button class="btn" id="fire">FIRE</button><button class="btn" id="jet">JET</button><button class="btn" id="reload" onclick="reloadGun()">R</button>
 <div id="pauseMenu"><h1 id="pauseTitle" style="color:#ff6045">PAUSED</h1><button onclick="resumeGame()">RESUME</button><button onclick="startGame()">RESTART</button><button onclick="exitGame()">EXIT TO LOBBY</button></div>
 </section>
 
 <script>
-let mode='Deathmatch',op='EMO_G';
-const weapons=[
-{name:'VOLT-AR',ammo:30,reserve:120,damage:25,rate:170},
-{name:'RIPTIDE-SM',ammo:40,reserve:160,damage:16,rate:95},
-{name:'THUNDER-8',ammo:8,reserve:48,damage:45,rate:430},
-{name:'LONGVIEW',ammo:5,reserve:30,damage:80,rate:620}
-];
+let op='EMO_G',diff=1,coins=500;
+const weapons=[{name:'VOLT-AR',ammo:30,reserve:120,damage:25,rate:170},{name:'RIPTIDE-SM',ammo:40,reserve:160,damage:16,rate:95},{name:'THUNDER-8',ammo:8,reserve:48,damage:45,rate:430},{name:'LONGVIEW',ammo:5,reserve:30,damage:80,rate:620}];
 let weapon=weapons[0];
-function equipGun(i,btn){weapon=weapons[i];document.getElementById('equipped').textContent='🔫 '+weapon.name;document.querySelectorAll('.gunBtn').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
-function pickOp(name,btn){op=name;document.querySelectorAll('.opBtn').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
-function showScreen(id,btn){document.querySelectorAll('.menu:not(.mode)').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById('home').style.display=id==='home'?'block':'none';document.querySelectorAll('.screen').forEach(s=>s.style.display=s.id===id?'block':'none')}
-function setMode(m,btn){mode=m;document.querySelectorAll('.mode').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById('modeName').textContent=m.toUpperCase();document.getElementById('modeDesc').textContent=m==='Co-op'?'You + ally bot vs enemies. Drag left to move.':'Drag left side to move. Hold FIRE to shoot.'}
+function equipGun(i,b){weapon=weapons[i];equipped.textContent='🔫 '+weapon.name;document.querySelectorAll('.gunBtn').forEach(x=>x.classList.remove('active'));b.classList.add('active')}
+function pickOp(n,b){op=n;document.querySelectorAll('.opBtn').forEach(x=>x.classList.remove('active'));b.classList.add('active')}
+function setDiff(d,b){diff=d;document.querySelectorAll('.mode').forEach(x=>x.classList.remove('active'));b.classList.add('active')}
+function toggleSet(b,n){b.textContent=n+': '+(b.textContent.includes('ON')?'OFF':'ON')}
+function claim(b,n){if(b.disabled)return;b.disabled=true;b.textContent='✅ CLAIMED +'+n;coins+=n;document.getElementById('coins').textContent=coins}
+function showScreen(id,b){document.querySelectorAll('.menu:not(.mode)').forEach(x=>x.classList.remove('active'));b.classList.add('active');home.style.display=id=='home'?'block':'none';document.querySelectorAll('.screen').forEach(s=>s.style.display=s.id==id?'block':'none')}
 
 const canvas=document.getElementById('c'),ctx=canvas.getContext('2d');
-const lobby=document.getElementById('lobby'),game=document.getElementById('game');
-let running=false,paused=false,last=0,time=0,kills=0,hp=100,ammo=30,reserve=120;
+let running=false,paused=false,last=0,time=0,kills=0,level=1,hp=100,maxHp=100,ammo=30,reserve=120;
+let px=200,py=300,vx=0,vy=0,face=1,moveX=0,jet=false,enemies=[],bullets=[],spawnT=0,fireTimer=null,moveId=null,moveStart=null;
+const W=1600,H=700,plats=[{x:0,y:620,w:1600,h:80},{x:120,y:500,w:300,h:22},{x:600,y:430,w:340,h:22},{x:1120,y:500,w:320,h:22},{x:380,y:300,w:300,h:22},{x:900,y:250,w:300,h:22},{x:620,y:140,w:360,h:22}];
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight}addEventListener('resize',resize);resize();
+
+async function startGame(){
+ try{await document.documentElement.requestFullscreen();await screen.orientation.lock('landscape')}catch(e){}
+ lobby.style.display='none';game.style.display='block';pauseMenu.style.display='none';resize();
+ px=200;py=560;vx=vy=0;kills=0;time=0;level=1;maxHp=hp=op=='TANK'?150:100;ammo=weapon.ammo;reserve=weapon.reserve;enemies=[];bullets=[];spawnT=0;
+ for(let i=0;i<3;i++)spawnBot();paused=false;running=true;last=performance.now();requestAnimationFrame(loop);
+}
+function spawnBot(){enemies.push({x:80+Math.random()*(W-160),y:-40,vx:0,vy:0,h:70+level*18,max:70+level*18,shoot:1+Math.random(),face:-1})}
+function pauseGame(){paused=true;pauseTitle.textContent='PAUSED';pauseMenu.style.display='flex'}
+function resumeGame(){if(hp<=0)return startGame();paused=false;pauseMenu.style.display='none';last=performance.now();requestAnimationFrame(loop)}
+function exitGame(){running=false;clearInterval(fireTimer);game.style.display='none';lobby.style.display='flex';try{screen.orientation.unlock()}catch(e){}}
+function reloadGun(){let n=Math.min(weapon.ammo-ammo,reserve);ammo+=n;reserve-=n}
+function shoot(fromPlayer,x,y,tx,ty,dmg){let a=Math.atan2(ty-y,tx-x);bullets.push({x,y,vx:Math.cos(a)*760,vy:Math.sin(a)*760,life:1.1,player:fromPlayer,dmg})}
+function playerShoot(){if(!running||paused)return;if(ammo<=0)return reloadGun();ammo--;let t=null,best=1e9;enemies.forEach(e=>{let d=Math.hypot(e.x-px,e.y-py);if(d<best){best=d;t=e}});if(t){face=t.x>=px?1:-1;shoot(true,px+face*24,py-8,t.x,t.y-10,weapon.damage)}else shoot(true,px+face*24,py-8,px+face*300,py-8,weapon.damage)}
+
+fire.addEventListener('touchstart',e=>{e.preventDefault();e.stopPropagation();playerShoot();clearInterval(fireTimer);fireTimer=setInterval(playerShoot,weapon.rate)},{passive:false});
+fire.addEventListener('touchend',e=>{e.preventDefault();clearInterval(fireTimer)},{passive:false});
+fire.onmousedown=()=>{playerShoot();fireTimer=setInterval(playerShoot,weapon.rate)};fire.onmouseup=()=>clearInterval(fireTimer);
+jetBtn=document.getElementById('jet');
+jetBtn.addEventListener('touchstart',e=>{e.preventDefault();e.stopPropagation();jet=true},{passive:false});
+jetBtn.addEventListener('touchend',e=>{e.preventDefault();jet=false},{passive:false});
+jetBtn.onmousedown=()=>jet=true;jetBtn.onmouseup=()=>jet=false;
+
+game.addEventListener('touchstart',e=>{for(let t of e.changedTouches)if(t.clientX<innerWidth/2&&moveId===null){moveId=t.identifier;moveStart={x:t.clientX,y:t.clientY};joyBase.style.left=t.clientX-55+'px';joyBase.style.top=t.clientY-55+'px';joyBase.style.bottom='auto'}},{passive:true});
+game.addEventListener('touchmove',e=>{for(let t of e.changedTouches)if(t.identifier===moveId){let dx=t.clientX-moveStart.x,dy=t.clientY-moveStart.y,d=Math.hypot(dx,dy)||1;moveX=Math.max(-1,Math.min(1,dx/45));if(Math.abs(moveX)>.15)face=moveX>0?1:-1;let c=Math.min(34,d);stick.style.left=32+dx/d*c+'px';stick.style.top=32+dy/d*c+'px'}},{passive:true});
+function endT(e){for(let t of e.changedTouches)if(t.identifier===moveId){moveId=null;moveX=0;stick.style.left='32px';stick.style.top='32px'}}
+game.addEventListener('touchend',endT);game.addEventListener('touchcancel',endT);
+let keys={};addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+
+function physics(o,dt,isPlayer){
+ o.vy+=950*dt;if(isPlayer&&jet)o.vy-=1750*dt;
+ o.x+=o.vx*dt;o.y+=o.vy*dt;o.x=Math.max(30,Math.min(W-30,o.x));o.y=Math.max(45,Math.min(H-35,o.y));
+ plats.forEach(p=>{if(o.x>p.x&&o.x<p.x+p.w&&o.y+28>=p.y&&o.y+28<=p.y+34&&o.vy>=0){o.y=p.y-28;o.vy=0}});
+}
+function loop(t){if(!running||paused)return;let dt=Math.min(.033,(t-last)/1000||.016);last=t;time+=dt;
+ level=1+Math.floor(kills/5);spawnT-=dt;
+ if(spawnT<=0&&enemies.length<Math.min(3+level,9)){spawnBot();spawnT=Math.max(.7,2.2-level*.18)/diff}
+ let kx=(keys['d']?1:0)-(keys['a']?1:0);if(keys['w']||keys[' '])jet=true;else if(!keys['w'])jet=jet&&moveId!==null?jet:false;
+ let speed=op=='GHOST'?300:245;vx=(moveX+kx)*speed;if(kx)face=kx;
+ let me={x:px,y:py,vx,vy};physics(me,dt,true);px=me.x;py=me.y;vy=me.vy;
+ enemies.forEach(e=>{e.face=px>=e.x?1:-1;e.vx=e.face*(75+level*9)*diff;physics(e,dt,false);if(py<e.y-70&&Math.random()<dt*1.4)e.vy=-430;e.shoot-=dt;if(e.shoot<=0){shoot(false,e.x+e.face*24,e.y-8,px,py-10,7+level*1.6*diff);e.shoot=Math.max(.55,1.7-level*.12)/diff+Math.random()*.5}});
+ bullets.forEach(b=>{b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;
+  if(b.player){for(let i=enemies.length-1;i>=0;i--)if(Math.hypot(b.x-enemies[i].x,b.y-(enemies[i].y-8))<30){enemies[i].h-=b.dmg;b.life=0;if(enemies[i].h<=0){enemies.splice(i,1);kills++}break}}
+  else if(Math.hypot(b.x-px,b.y-(py-8))<28){hp-=b.dmg;b.life=0}});
+ bullets=bullets.filter(b=>b.life>0&&b.x>0&&b.x<W);
+ score.textContent='KILLS '+kills;lvl.textContent=level;ammoT.textContent=ammo+' / '+reserve;wepN.textContent=weapon.name;
+ hpFill.style.width=Math.max(0,hp/maxHp*100)+'%';timer.textContent=String(Math.floor(time/60)).padStart(2,'0')+':'+String(Math.floor(time%60)).padStart(2,'0');
+ if(hp<=0){paused=true;pauseTitle.textContent='MATCH OVER - KILLS '+kills+' - LVL '+level;pauseMenu.style.display='flex'}
+ draw();requestAnimationFrame(loop);
+}
+function soldier(x,y,f,color,name,health,max){
+ ctx.save();ctx.translate(x,y);ctx.scale(f,1);
+ ctx.fillStyle='#333';ctx.fillRect(-18,-8,10,26); // jetpack
+ ctx.strokeStyle='#222';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(-4,12);ctx.lineTo(-9,29);ctx.moveTo(5,12);ctx.lineTo(11,29);ctx.stroke(); // legs
+ ctx.fillStyle=color;ctx.fillRect(-13,-18,26,32); // body
+ ctx.fillStyle='#e8c39e';ctx.beginPath();ctx.arc(2,-28,12,0,7);ctx.fill(); // head
+ ctx.fillStyle='#24313a';ctx.fillRect(-10,-40,24,10); // helmet
+ ctx.strokeStyle='#e8c39e';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(6,-8);ctx.lineTo(22,-5);ctx.stroke(); // arm
+ ctx.fillStyle='#111';ctx.fillRect(16,-10,34,7);ctx.fillRect(28,-3,7,10); // gun
+ ctx.restore();
+ ctx.fillStyle='#fff';ctx.font='bold 11px Arial';ctx.textAlign='center';ctx.fillText(name,x,y-52);
+ ctx.fillStyle='#111';ctx.fillRect(x-24,y-48,48,6);ctx.fillStyle='#3ee06f';ctx.fillRect(x-24,y-48,48*Math.max(0,health)/max,6);
+}
+function draw(){let w=canvas.width,h=canvas.height,scale=Math.max(w/1100,h/650),camX=Math.max(0,Math.min(W-w/scale,px-w/scale/2)),camY=Math.max(0,Math.min(H-h/scale,py-h/scale/2));
+ ctx.fillStyle='#8fc3d9';ctx.fillRect(0,0,w,h);ctx.save();ctx.scale(scale,scale);ctx.translate(-camX,-camY);
+ ctx.fillStyle='#6d8a96';for(let i=0;i<8;i++)ctx.fillRect(i*220,360-(i%3)*55,130,260);
+ plats.forEach(p=>{ctx.fillStyle='#4b5b63';ctx.fillRect(p.x,p.y,p.w,p.h);ctx.fillStyle='#7b8b91';ctx.fillRect(p.x,p.y,p.w,6)});
+ ctx.fillStyle='#ffd477';bullets.forEach(b=>{ctx.beginPath();ctx.arc(b.x,b.y,4,0,7);ctx.fill()});
+ enemies.forEach(e=>soldier(e.x,e.y,e.face,'#b83a2e','BOT LVL '+level,e.h,e.max));
+ if(jet){ctx.fillStyle='#ff8a2a';ctx.beginPath();ctx.moveTo(px-face*20,py+16);ctx.lineTo(px-face*30,py+48+Math.random()*18);ctx.lineTo(px-face*10,py+16);ctx.fill()}
+ soldier(px,py,face,'#315f7d','EMO_G',hp,maxHp);
+ ctx.restore();}
+</script></body></html>0,hp=100,ammo=30,reserve=120;
 let px=0,py=0,angle=0,moveX=0,moveY=0,enemies=[],bullets=[],ally=null;
 let fireTimer=null,moveId=null,moveStart=null;
 function resize(){canvas.width=innerWidth;canvas.height=innerHeight}
